@@ -103,6 +103,7 @@ fn parse(v: &Value, id: u64, kind: &str, cfg: &Value) -> Option<Record> {
     Some(Record {
         id,
         title: text(&v["title"])?,
+        localized_title: text(&v["title"]),
         year: number(&v["year"]).and_then(|x| year(&x.to_string())),
         overview: text(&v["intro"]),
         rating: if cfg["Rating"] == false {
@@ -232,6 +233,18 @@ pub fn images(
 mod tests {
     use super::*;
     use serde_json::json;
+    #[test]
+    fn provides_douban_title() {
+        let v = json!({"id":"321","title":"  中文片名 ","type":"movie"});
+        assert_eq!(
+            parse(&v, 321, "Movie", &json!({}))
+                .unwrap()
+                .localized_title
+                .as_deref(),
+            Some("中文片名")
+        );
+    }
+
     #[test]
     fn preserve_ids_and_types() {
         assert_eq!(

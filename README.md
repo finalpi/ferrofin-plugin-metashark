@@ -22,6 +22,10 @@ https://raw.githubusercontent.com/finalpi/ferrofin-plugin-metashark/gh-pages/man
 - 推荐在电影、剧集和季度的元数据下载器中把 **MetaShark** 放在 **TheMovieDb** 前面，图片获取器也同时勾选两者。分集由 **TheMovieDb** 提供。豆瓣图片服务器返回 418 时，后续图片源仍能补齐。无需向插件提供 TMDb 密钥。
 - 仅访问 `movie.douban.com`、`m.douban.com` 和图片域名 `*.doubanio.com`，使用公开数据，无需账号或 Cookie。
 
+## 中文标题
+
+0.2.0 起，启用“提供中文标题”后，支持扩展接口的 [Ferrofin 服务器](https://github.com/finalpi/ferrofin) 可在一次刮削中读取标题和简介。关闭该选项仅停止提交标题。旧版服务端可继续使用基础元数据接口。标题使用媒体库原有的优先级、字段锁和刷新规则。仅刷新目标条目即可验证。
+
 ## 构建
 
 安装 Rustup，使用仓库中固定的 Rust 工具链和 wasm32-wasip2 目标。
@@ -34,4 +38,4 @@ bash build.sh
 
 产物位于 `dist/`。主分支的新版本通过 GitHub Actions 测试、发布 WASM 和更新含 SHA-256 的安装清单。发布前修改 `Cargo.toml` 和 `Cargo.lock` 中的插件版本。
 
-基于 [Ferrofin 官方插件模板](https://github.com/mangoleaf/ferrofin-plugin-template) 独立实现，使用 MIT 许可。配置页和查询接口限管理员操作。Ferrofin 0.5.0 的元数据返回结构支持简介、评分等字段，中文标题由本地 NFO 或其他标题提供者维护。
+基于 [Ferrofin 官方插件模板](https://github.com/mangoleaf/ferrofin-plugin-template) 独立实现，使用 MIT 许可。配置页和查询接口限管理员操作。

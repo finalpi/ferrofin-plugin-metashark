@@ -1,6 +1,6 @@
 [package]
 name = "ferrofin-plugin-metashark"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "豆瓣电影、剧集和季度的中文简介、评分、海报与背景图。"
