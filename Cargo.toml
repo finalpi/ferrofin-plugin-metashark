@@ -1,0 +1,29 @@
+[package]
+name = "ferrofin-plugin-metashark"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "豆瓣电影、剧集和季度的中文简介、评分、海报与背景图。"
+publish = false
+
+[package.metadata.ferrofin]
+guid = "e1a91ff3-ded2-495c-992d-ea293c49df74"
+name = "MetaShark"
+description = "豆瓣电影、剧集和季度的中文简介、评分、海报与背景图。"
+owner = "finalpi"
+category = "Metadata"
+egress = ["movie.douban.com", "m.douban.com", "*.doubanio.com"]
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = "0.63"
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

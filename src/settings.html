@@ -1,0 +1,93 @@
+<div id="metasharkSettings" data-role="page" class="page type-interior pluginConfigurationPage">
+  <div data-role="content">
+    <div class="content-primary" style="max-width:48em;margin-inline:auto;padding-bottom:3em">
+      <h1>MetaShark</h1>
+      <form>
+        <fieldset style="border:0;padding:0;display:grid;gap:1em">
+          <legend class="sectionTitle" style="margin-bottom:.6em">刮削设置</legend>
+          <div class="fieldDescription">优先读取 DoubanID 和 MetaSharkID。分集详情及缺失字段由后续 TMDb 数据源提供。 在媒体库设置中勾选 MetaShark 并调整优先级。</div>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="Metadata"><span>提供条目元数据</span></label>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="Search"><span>缺少 ID 时按标题和年份搜索</span></label>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="Rating"><span>提供社区评分</span></label>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="Tags"><span>提供标签</span></label>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="Artwork"><span>获取封面海报</span></label>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="LargePoster"><span>优先大图海报</span></label>
+          <label class="checkboxContainer"><input type="checkbox" is="emby-checkbox" name="Backdrop"><span>获取横版剧照作为背景图</span></label>
+        </fieldset>
+
+        <br>
+        <button is="emby-button" type="submit" class="raised button-submit block" disabled><span>保存设置</span></button>
+        <p data-msg role="status" aria-live="polite"></p>
+      </form>
+      <h2>查询预览</h2>
+      <p class="fieldDescription">按已保存的设置查询。可以只填 ID，测试结果不会写入媒体库。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1em;align-items:end">
+        <label style="min-width:8em">类型<select is="emby-select" name="kind"><option value="Movie">电影</option><option value="Series">剧集</option><option value="Season">季度</option></select></label>
+        <label style="flex:1;min-width:10em">名称<input is="emby-input" name="name" placeholder="肖申克的救赎"></label>
+        <label>年份<input is="emby-input" name="year" style="width:6em" inputmode="numeric"></label>
+        <label>MetaShark ID<input is="emby-input" name="id" style="width:9em" inputmode="numeric"></label>
+      </div>
+      <button type="button" is="emby-button" class="raised" data-preview><span>查询</span></button>
+      <div data-result style="white-space:pre-wrap;line-height:1.65" role="status"></div>
+    </div>
+  </div>
+  <script type="text/javascript">
+  (function(){
+    const pluginId = '__ID__';
+    const page = document.getElementById('metasharkSettings');
+    const el = selector => page.querySelector(selector);
+    const field = key => el('[name="'+key+'"]');
+    const msg = el('[data-msg]');
+    const save = el('[type=submit]');
+    const switches = Array.from(page.querySelectorAll('input[type=checkbox]'));
+    let config;
+    function send(path, data) {
+      return ApiClient.ajax({type:'POST',url:ApiClient.getUrl('Plugins/'+pluginId+'/web/'+path),
+        data:JSON.stringify(data), contentType:'application/json', dataType:'json'});
+    }
+    async function load(){
+      save.disabled = true;
+      try {
+        config = await ApiClient.getPluginConfiguration(pluginId);
+        switches.forEach(box=>{box.checked=config[box.name]===true;});
+
+        save.disabled=false;
+      } catch(e){msg.textContent='配置加载失败，请确认使用管理员账号登录。';}
+    }
+    page.addEventListener('pageshow',load);
+    load();
+    el('form').addEventListener('submit',async function(e){
+      e.preventDefault();
+      if (!config || save.disabled) return;
+      const updated = Object.assign({},config);
+      switches.forEach(box=>{updated[box.name]=box.checked;});
+
+      save.disabled=true;
+      try{
+        await ApiClient.updatePluginConfiguration(pluginId,updated);
+        config=updated;
+        msg.textContent='设置已保存';
+
+      }catch(e){ msg.textContent='保存失败，请重试。'; }
+      finally{ save.disabled=false; }
+    });
+    el('[data-preview]').addEventListener('click',async function(){
+      const result=el('[data-result]');
+      result.textContent='正在查询…';
+      this.disabled=true;
+      try{
+        const data={};
+        ['kind','name','year','id'].forEach(k=>{data[k]=field(k).value.trim();});
+        if(!data.id && !data.name){result.textContent='请填写名称或 ID。';return;}
+        if(data.id && !/^[1-9]\d*$/.test(data.id)){result.textContent='ID 应为正整数。';return;}
+        const r=await send('lookup', data);
+        result.textContent=r.id ?
+          [r.title, [r.year,'ID '+r.id,r.rating ? r.rating+' 分' : ''].filter(Boolean).join(' · '),r.overview].filter(Boolean).join('\n') :
+          '未找到唯一匹配的条目，请核对类型、年份或直接填写 ID。';
+      }catch(e){ result.textContent='查询失败，请检查网络和数据源状态。'; }
+      finally{this.disabled=false;}
+    });
+
+  })();
+  </script>
+</div>
