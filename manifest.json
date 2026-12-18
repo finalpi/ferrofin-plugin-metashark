@@ -8,6 +8,16 @@
     "guid": "e1a91ff3-ded2-495c-992d-ea293c49df74",
     "versions": [
       {
+        "version": "0.2.0",
+        "targetAbi": "ferrofin:plugin@0.5.0",
+        "sourceUrl": "https://github.com/finalpi/ferrofin-plugin-metashark/releases/download/v0.2.0/ferrofin_plugin_metashark.wasm",
+        "checksum": "f0f64052e2751dcec74c3b1bfcac2c3b",
+        "sha256": "cea8522aa8a123e08e81099b08371562dccba049dc1d3324efe0194b19292a0e",
+        "timestamp": "2026-12-18T04:58:33Z",
+        "repositoryName": "finalpi/ferrofin-plugin-metashark",
+        "repositoryUrl": "https://github.com/finalpi/ferrofin-plugin-metashark"
+      },
+      {
         "version": "0.1.0",
         "targetAbi": "ferrofin:plugin@0.5.0",
         "sourceUrl": "https://github.com/finalpi/ferrofin-plugin-metashark/releases/download/v0.1.0/ferrofin_plugin_metashark.wasm",
