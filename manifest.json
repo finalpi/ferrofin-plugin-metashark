@@ -1,0 +1,22 @@
+[
+  {
+    "name": "MetaShark",
+    "description": "豆瓣电影、剧集和季度的中文简介、评分、海报与背景图。",
+    "overview": "豆瓣电影、剧集和季度的中文简介、评分、海报与背景图。",
+    "owner": "finalpi",
+    "category": "Metadata",
+    "guid": "e1a91ff3-ded2-495c-992d-ea293c49df74",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "targetAbi": "ferrofin:plugin@0.5.0",
+        "sourceUrl": "https://github.com/finalpi/ferrofin-plugin-metashark/releases/download/v0.1.0/ferrofin_plugin_metashark.wasm",
+        "checksum": "50672b487ac0b88dc2d86a84bbece6f4",
+        "sha256": "75346466ea81fe67b0062c7d04136354dbc6b94af3864909ee137c96343d6d38",
+        "timestamp": "2026-12-18T04:33:56Z",
+        "repositoryName": "finalpi/ferrofin-plugin-metashark",
+        "repositoryUrl": "https://github.com/finalpi/ferrofin-plugin-metashark"
+      }
+    ]
+  }
+]
